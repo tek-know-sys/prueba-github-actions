@@ -1,0 +1,32 @@
+name: Pase programado a main
+
+on:
+  schedule:
+    - cron: "0 2 * * *"        # 02:00 UTC = 9:00 p. m. hora del Este / 10:00 p. m. Venezuela
+  workflow_dispatch:            # botón "Run workflow" para probar a mano
+    inputs:
+      branch:
+        description: Rama a mezclar en main
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    env:
+      # Manual: la rama que escribas. Programado: la variable del repo o, si no existe, con-readme.
+      BRANCH: ${{ inputs.branch || vars.NIGHTLY_MERGE_BRANCH || 'con-readme' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Mezclar y subir
+        run: |
+          git config user.name "pase-programado"
+          git config user.email "pase-programado@users.noreply.github.com"
+          git merge --no-ff "origin/$BRANCH" -m "Merge $BRANCH into main (pase programado)"
+          git push origin main
