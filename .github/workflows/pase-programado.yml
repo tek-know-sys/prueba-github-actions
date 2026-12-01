@@ -2,7 +2,7 @@ name: Pase programado a main
 
 on:
   schedule:
-    - cron: "50 1 * * *"       # 01:50 UTC = 8:50 p. m. hora del Este / 9:50 p. m. Venezuela
+    - cron: "55 1 * * *"       # 01:55 UTC = 8:55 p. m. hora del Este / 9:55 p. m. Venezuela
   workflow_dispatch:            # botón "Run workflow" para probar a mano
     inputs:
       branch:
